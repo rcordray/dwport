@@ -6,19 +6,50 @@ import HeaderLink from './HeaderLink.astro';
 <!-- TODO(a11y, for review): no skip-to-content link before the header; add one as the first
      focusable element in <body> so keyboard users can bypass the nav. -->
 <header>
-	<nav aria-label="Main navigation">
+	<nav aria-label="Main navigation" id="site-nav">
 		<!-- TODO(a11y, for review): this h2 renders before the page's own h1 (in <main>),
 		     breaking heading order on every page. -->
 		<h2>
 			<a href="/">{SITE_TITLE}</a>
 		</h2>
-		<div class="internal-links">
+		<button
+			type="button"
+			id="nav-toggle"
+			class="nav-toggle"
+			aria-expanded="false"
+			aria-controls="internal-links social-links"
+		>
+			<span class="sr-only">Menu</span>
+			<svg
+				class="icon-menu"
+				viewBox="0 0 24 24"
+				aria-hidden="true"
+				width="24"
+				height="24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg
+			>
+			<svg
+				class="icon-close"
+				viewBox="0 0 24 24"
+				aria-hidden="true"
+				width="24"
+				height="24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"></path></svg
+			>
+		</button>
+		<div class="internal-links" id="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/contrast">Tools</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
-		<div class="social-links">
+		<div class="social-links" id="social-links">
 			<a href="https://github.com/rcordray" target="_blank">
 				<span class="sr-only">Robert Cordray on GitHub</span>
 				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
@@ -64,10 +95,35 @@ import HeaderLink from './HeaderLink.astro';
 		text-decoration: none;
 	}
 	nav {
+		position: relative;
 		width: 100%;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+	}
+	.nav-toggle {
+		display: none;
+		width: 2.75rem;
+		height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		background: transparent;
+		border: none;
+		color: rgb(var(--color-text-rgb));
+		cursor: pointer;
+		transition: color 150ms ease;
+	}
+	.nav-toggle:hover {
+		color: rgb(var(--color-accent-rgb));
+	}
+	.nav-toggle .icon-close {
+		display: none;
+	}
+	.nav-toggle[aria-expanded='true'] .icon-menu {
+		display: none;
+	}
+	.nav-toggle[aria-expanded='true'] .icon-close {
+		display: block;
 	}
 	nav a {
 		padding: 1em 0.5em;
@@ -97,8 +153,69 @@ import HeaderLink from './HeaderLink.astro';
 		color: rgb(var(--color-accent-rgb));
 	}
 	@media (max-width: 720px) {
-		.social-links {
+		.nav-toggle {
+			display: inline-flex;
+		}
+		nav:not(.menu-open) .internal-links,
+		nav:not(.menu-open) .social-links {
 			display: none;
+		}
+		/* Open state: let nav wrap, and give each panel a full-width row below the
+		   logo/toggle row. The header (which wraps nav and already has a shadow) just
+		   grows to fit — no absolute positioning or height math required. */
+		nav.menu-open {
+			flex-wrap: wrap;
+		}
+		nav.menu-open .internal-links {
+			flex-basis: 100%;
+			display: flex;
+			flex-direction: column;
+			padding-top: var(--space-2);
+		}
+		nav.menu-open .internal-links a {
+			display: block;
+			padding: var(--space-3) var(--space-2);
+		}
+		nav.menu-open .social-links {
+			flex-basis: 100%;
+			display: flex;
+			gap: var(--space-4);
+			padding: var(--space-2) var(--space-2) var(--space-4);
 		}
 	}
 </style>
+
+<script>
+	const nav = document.getElementById('site-nav')!;
+	const toggle = document.getElementById('nav-toggle')!;
+
+	function closeMenu() {
+		nav.classList.remove('menu-open');
+		toggle.setAttribute('aria-expanded', 'false');
+	}
+
+	toggle.addEventListener('click', () => {
+		const willOpen = !nav.classList.contains('menu-open');
+		nav.classList.toggle('menu-open', willOpen);
+		toggle.setAttribute('aria-expanded', String(willOpen));
+	});
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && nav.classList.contains('menu-open')) {
+			closeMenu();
+			toggle.focus();
+		}
+	});
+
+	document.addEventListener('click', (e) => {
+		if (nav.classList.contains('menu-open') && !nav.contains(e.target as Node)) {
+			closeMenu();
+		}
+	});
+
+	// Drop the stale open state if the viewport grows past the breakpoint
+	// where the menu collapses into the toggle button in the first place.
+	window.matchMedia('(min-width: 721px)').addEventListener('change', (e) => {
+		if (e.matches) closeMenu();
+	});
+</script>
