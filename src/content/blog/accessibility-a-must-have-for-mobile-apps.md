@@ -47,3 +47,7 @@ Equally important is prioritizing user autonomy. Instead of automatically adjust
 By integrating WCAG with mobile-specific best practices, considering platform-specific guidelines, addressing cross-platform challenges, and focusing on user empowerment, developers can create apps that are accessible, inclusive, and user-friendly for all. This holistic approach ensures that accessibility is not just about compliance but about creating experiences that genuinely meet the diverse needs of all users.
 
 As accessibility standards continue to evolve, staying informed and proactive will be key to delivering mobile experiences that are both equitable and user-centered. Developers should regularly review updates from the Mobile Accessibility Task Force and other accessibility bodies to ensure their apps remain at the forefront of inclusivity.
+
+[Thank you, Allyant, for crediting me for my work and keeping it on your site for years.](https://allyant.com/blog/digital-accessibility-for-mobile-apps/)
+
+![A cat giving a skeptical side-eye look.](/blog/cat-side-eye.gif)
