@@ -1,0 +1,29 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Robert Cordray - Accessibility Engineer" description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Robert Cordray</h1>
+			<p class="title">Accessibility Engineer</p>
+			<p class="tagline">Making websites and applications accessible and equitable for all.</p>
+			<!-- TODO(a11y, for review): "GitHub"/"LinkedIn" link text is minimally descriptive
+			     out of context (e.g. a screen reader's links list). -->
+			<p class="links">
+				<a href="https://github.com/rcordray">GitHub</a> ·
+				<a href="https://www.linkedin.com/in/robertcordray/">LinkedIn</a> ·
+				<a href="/blog">Read the blog</a>
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
