@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hex Color Contrast Checker</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }
+  fieldset { border: 1px solid #767676; margin-bottom: 1rem; padding: 1rem; }
+  label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  .row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  input[type=text] { font: inherit; padding: .4rem; border: 2px solid #595959; width: 10rem; }
+  input[type=color] { width: 3rem; height: 2.6rem; padding: 2px; border: 2px solid #595959; background: #fff; cursor: pointer; }
+  button { font: inherit; padding: .5rem 1rem; background: #003a8c; color: #fff; border: 2px solid #003a8c; cursor: pointer; }
+  button.secondary { background: #fff; color: #003a8c; }
+  :focus-visible { outline: 3px solid #b35900; outline-offset: 2px; }
+  .error { color: #a00000; font-weight: 600; }
+  .swatches { display: flex; gap: 1rem; margin: 1rem 0; }
+  .swatch { flex: 1; height: 4rem; border: 1px solid #000; }
+  .hint { color: #444; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hex Color Contrast Checker</h1>
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Enter two hex colors</legend>
+      <p class="hint">Type a 3- or 6-digit hex code, with or without #, use the color picker, or sample a color from your screen. Example: #1A2B3C</p>
+      <div>
+        <label for="c1">First color (hex code)</label>
+        <div class="row">
+          <input type="text" id="c1" autocomplete="off" aria-describedby="err">
+          <input type="color" id="p1" value="#000000" aria-label="First color picker">
+          <button type="button" class="secondary eye" data-text="c1" data-pick="p1" data-name="first">Pick from screen</button>
+        </div>
+      </div>
+      <div style="margin-top:1rem">
+        <label for="c2">Second color (hex code)</label>
+        <div class="row">
+          <input type="text" id="c2" autocomplete="off" aria-describedby="err">
+          <input type="color" id="p2" value="#ffffff" aria-label="Second color picker">
+          <button type="button" class="secondary eye" data-text="c2" data-pick="p2" data-name="second">Pick from screen</button>
+        </div>
+      </div>
+      <p id="eyeStatus" class="hint" role="status"></p>
+      <p id="err" class="error" role="alert"></p>
+      <button type="submit">Check contrast</button>
+    </fieldset>
+  </form>
+  <div id="swatches" class="swatches" aria-hidden="true"></div>
+  <p id="result" aria-live="polite"></p>
+  <button type="button" id="copy">Copy result</button>
+  <p id="copyStatus" class="hint" role="status"></p>
+</main>
+
+<script>
+const NAMES = {
+  black:"000000", white:"ffffff", red:"ff0000", lime:"00ff00", blue:"0000ff", yellow:"ffff00",
+  cyan:"00ffff", magenta:"ff00ff", silver:"c0c0c0", gray:"808080", maroon:"800000", olive:"808000",
+  green:"008000", purple:"800080", teal:"008080", navy:"000080", orange:"ffa500", pink:"ffc0cb",
+  brown:"a52a2a", gold:"ffd700", indigo:"4b0082", violet:"ee82ee", turquoise:"40e0d0", tan:"d2b48c",
+  beige:"f5f5dc", ivory:"fffff0", khaki:"f0e68c", coral:"ff7f50", salmon:"fa8072", crimson:"dc143c",
+  lavender:"e6e6fa", plum:"dda0dd", orchid:"da70d6", sky_blue:"87ceeb", royal_blue:"4169e1",
+  dark_blue:"00008b", dark_green:"006400", dark_red:"8b0000", light_gray:"d3d3d3", dark_gray:"404040",
+  light_blue:"add8e6", light_green:"90ee90", forest_green:"228b22", steel_blue:"4682b4",
+  chocolate:"d2691e", sienna:"a0522d", slate_gray:"708090", aqua_marine:"7fffd4", mint:"98ff98",
+  peach:"ffdab9", rose:"ff007f", burgundy:"800020", mustard:"ffdb58", rust:"b7410e", charcoal:"36454f"
+};
+const hexToRgb = h => [0,2,4].map(i => parseInt(h.slice(i,i+2),16));
+
+function normalize(v){
+  v = v.trim().replace(/^#/,'').toLowerCase();
+  if (/^[0-9a-f]{3}$/.test(v)) v = v.split('').map(c=>c+c).join('');
+  return /^[0-9a-f]{6}$/.test(v) ? v : null;
+}
+function lum(hex){
+  const [r,g,b] = hexToRgb(hex).map(v=>{ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); });
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+}
+function ratio(a,b){
+  const [l1,l2] = [lum(a),lum(b)].sort((x,y)=>y-x);
+  return (l1+0.05)/(l2+0.05);
+}
+function nameOf(hex){
+  const [r,g,b] = hexToRgb(hex);
+  let best, bestD = Infinity;
+  for (const [n,h] of Object.entries(NAMES)){
+    const [r2,g2,b2] = hexToRgb(h);
+    const rm = (r+r2)/2;
+    const d = (2+rm/256)*(r-r2)**2 + 4*(g-g2)**2 + (2+(255-rm)/256)*(b-b2)**2;
+    if (d < bestD){ bestD = d; best = n; }
+  }
+  return best.replace(/_/g,' ');
+}
+
+async function copyText(text){
+  const status = document.getElementById('copyStatus');
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = 'Result copied to clipboard.';
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+    status.textContent = ok ? 'Result copied to clipboard.' : 'Copy failed. Please select the text and copy it manually.';
+  }
+}
+
+function link(textId, pickId){
+  const t = document.getElementById(textId);
+  const p = document.getElementById(pickId);
+  t.value = p.value.toUpperCase();
+  t.addEventListener('input', () => {
+    const n = normalize(t.value);
+    if (n) p.value = '#' + n;
+  });
+  p.addEventListener('input', () => {
+    t.value = p.value.toUpperCase();
+  });
+}
+link('c1','p1');
+link('c2','p2');
+
+// Eyedropper (Chromium-based browsers)
+const eyeStatus = document.getElementById('eyeStatus');
+document.querySelectorAll('button.eye').forEach(btn => {
+  if (!('EyeDropper' in window)) {
+    btn.disabled = true;
+    btn.title = 'Not supported in this browser';
+    eyeStatus.textContent = 'The screen eyedropper is not supported in this browser. Try Chrome or Edge, or use the color picker.';
+    return;
+  }
+  btn.addEventListener('click', async () => {
+    const t = document.getElementById(btn.dataset.text);
+    const p = document.getElementById(btn.dataset.pick);
+    try {
+      const res = await new EyeDropper().open();
+      const hex = res.sRGBHex.toUpperCase();
+      t.value = hex;
+      p.value = hex.toLowerCase();
+      eyeStatus.textContent = `Sampled ${hex} for the ${btn.dataset.name} color.`;
+    } catch (e) {
+      eyeStatus.textContent = 'Eyedropper canceled.';
+    }
+  });
+});
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = normalize(document.getElementById('c1').value);
+  const b = normalize(document.getElementById('c2').value);
+  const err = document.getElementById('err');
+  const out = document.getElementById('result');
+  const sw = document.getElementById('swatches');
+  if (!a || !b){
+    err.textContent = 'Please enter valid 3- or 6-digit hex codes for both colors.';
+    out.textContent = ''; sw.innerHTML = '';
+    document.getElementById('copyStatus').textContent = '';
+    return;
+  }
+  err.textContent = '';
+  const r = (Math.floor(ratio(a,b)*100)/100).toFixed(2);
+  const meets = parseFloat(r) >= 4.5;
+  sw.innerHTML = `<div class="swatch" style="background:#${a}"></div><div class="swatch" style="background:#${b}"></div>`;
+  const msg = `The sampled colors of ${nameOf(a)} (#${a.toUpperCase()}) and ${nameOf(b)} (#${b.toUpperCase()}) have a contrast ratio of ${r}, which ${meets ? 'meets' : 'does not meet'} WCAG contrast guidelines.`;
+  out.textContent = msg;
+  copyText(msg);
+});
+
+document.getElementById('copy').addEventListener('click', () => {
+  const t = document.getElementById('result').textContent;
+  if (t) copyText(t);
+});
+</script>
+</body>
+</html>

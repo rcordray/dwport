@@ -1,0 +1,528 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Contrast Checker - Robert Cordray"
+			description="Check the WCAG contrast ratio between any two colors."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Contrast Checker</h1>
+			<p class="tagline">Check the WCAG contrast ratio between any two colors.</p>
+			<form id="form" novalidate>
+				<fieldset>
+					<legend>Enter two hex colors</legend>
+					<p class="hint">
+						Type a 3- or 6-digit hex code, with or without #, use the color picker, or sample a
+						color from your screen. Example: #1A2B3C
+					</p>
+					<div class="color-fields">
+						<div class="color-field">
+							<label for="c1">First color (hex code)</label>
+							<div class="row">
+								<input type="text" id="c1" autocomplete="off" aria-describedby="err" />
+								<input type="color" id="p1" value="#000000" aria-label="First color picker" />
+								<button
+									type="button"
+									class="secondary eye"
+									data-text="c1"
+									data-pick="p1"
+									data-name="first"
+									aria-label="Pick from screen"
+								>
+									<svg
+										viewBox="0 0 24 24"
+										aria-hidden="true"
+										width="20"
+										height="20"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path d="m2 22 1-1h3l9-9"></path>
+										<path d="M3 21v-3l9-9"></path>
+										<path
+											d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"
+										></path>
+									</svg>
+								</button>
+							</div>
+						</div>
+						<div class="color-field">
+							<label for="c2">Second color (hex code)</label>
+							<div class="row">
+								<input type="text" id="c2" autocomplete="off" aria-describedby="err" />
+								<input type="color" id="p2" value="#ffffff" aria-label="Second color picker" />
+								<button
+									type="button"
+									class="secondary eye"
+									data-text="c2"
+									data-pick="p2"
+									data-name="second"
+									aria-label="Pick from screen"
+								>
+									<svg
+										viewBox="0 0 24 24"
+										aria-hidden="true"
+										width="20"
+										height="20"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path d="m2 22 1-1h3l9-9"></path>
+										<path d="M3 21v-3l9-9"></path>
+										<path
+											d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"
+										></path>
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
+					<p id="eyeStatus" class="hint" role="status"></p>
+					<p id="err" class="error" role="alert"></p>
+					<button type="submit">Check contrast</button>
+				</fieldset>
+			</form>
+			<section id="output" class="output">
+				<div id="swatches" class="swatches" aria-hidden="true"></div>
+				<p id="result" aria-live="polite"></p>
+				<div class="output-actions">
+					<button type="button" id="copy" class="secondary">Copy result</button>
+					<p id="copyStatus" class="hint" role="status"></p>
+				</div>
+			</section>
+			<h2 class="guidelines-heading">Not sure what ratio you need?</h2>
+			<table class="guidelines">
+				<caption>WCAG 2.2 contrast requirements by use</caption>
+				<thead>
+					<tr>
+						<th scope="col">Use</th>
+						<th scope="col">AA minimum</th>
+						<th scope="col">Your colors (AA)</th>
+						<th scope="col">AAA minimum</th>
+						<th scope="col">Your colors (AAA)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">
+							Small/normal text
+							<span class="hint">Under 24px, or under 18.66px bold</span>
+						</th>
+						<td>4.5:1</td>
+						<td id="verdict-normal-aa" class="verdict">–</td>
+						<td>7:1</td>
+						<td id="verdict-normal-aaa" class="verdict">–</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							Large text
+							<span class="hint">24px and up, or 18.66px and up bold</span>
+						</th>
+						<td>3:1</td>
+						<td id="verdict-large-aa" class="verdict">–</td>
+						<td>4.5:1</td>
+						<td id="verdict-large-aaa" class="verdict">–</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							Non-text (UI components &amp; graphics)
+							<span class="hint">Icons, input borders, focus indicators, chart lines</span>
+						</th>
+						<td>3:1</td>
+						<td id="verdict-ui-aa" class="verdict">–</td>
+						<td>—</td>
+						<td>—</td>
+					</tr>
+				</tbody>
+			</table>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.tagline {
+		color: rgb(var(--color-text-muted-rgb));
+		max-width: 32rem;
+	}
+	.guidelines-heading {
+		margin-top: var(--space-7);
+	}
+	.guidelines {
+		width: 100%;
+		max-width: 40rem;
+		border-collapse: collapse;
+		margin: var(--space-2) 0 var(--space-6);
+	}
+	.guidelines caption {
+		text-align: left;
+		font-weight: 700;
+		margin-bottom: var(--space-2);
+	}
+	.guidelines th,
+	.guidelines td {
+		text-align: left;
+		vertical-align: top;
+		padding: var(--space-2) var(--space-4) var(--space-2) 0;
+		border-bottom: 1px solid rgb(var(--color-border-rgb));
+	}
+	.guidelines td {
+		white-space: nowrap;
+	}
+	.guidelines .hint {
+		display: block;
+		font-weight: 400;
+		font-size: 0.85rem;
+		margin-top: var(--space-1);
+	}
+	.verdict {
+		font-weight: 700;
+	}
+	.verdict.pass {
+		color: #2f5d34;
+	}
+	.verdict.fail {
+		color: #a00000;
+	}
+	fieldset {
+		border: 1px solid rgb(var(--color-border-rgb));
+		border-radius: var(--radius-sm);
+		margin-bottom: var(--space-4);
+		padding: var(--space-4);
+	}
+	label {
+		display: block;
+		font-weight: 700;
+		margin-bottom: var(--space-1);
+	}
+	.color-fields {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-6);
+	}
+	.color-field {
+		flex: 1 1 18rem;
+	}
+	.row {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		flex-wrap: wrap;
+	}
+	button.eye {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.5rem;
+	}
+	input[type='text'] {
+		font: inherit;
+		padding: 0.4rem;
+		border: 2px solid rgb(var(--color-text-muted-rgb));
+		border-radius: var(--radius-sm);
+		width: 10rem;
+	}
+	input[type='color'] {
+		width: 3rem;
+		height: 2.6rem;
+		padding: 2px;
+		border: 2px solid rgb(var(--color-text-muted-rgb));
+		border-radius: var(--radius-sm);
+		background: rgb(var(--color-bg-rgb));
+		cursor: pointer;
+	}
+	button {
+		font: inherit;
+		padding: 0.5rem 1rem;
+		border-radius: var(--radius-sm);
+		background: rgb(var(--color-accent-rgb));
+		color: rgb(var(--color-bg-rgb));
+		border: 2px solid rgb(var(--color-accent-rgb));
+		cursor: pointer;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
+	}
+	button:hover {
+		background: rgb(var(--color-accent-hover-rgb));
+		border-color: rgb(var(--color-accent-hover-rgb));
+	}
+	button.secondary {
+		background: rgb(var(--color-bg-rgb));
+		color: rgb(var(--color-accent-rgb));
+	}
+	button.secondary:hover {
+		background: rgb(var(--color-accent-rgb));
+		color: rgb(var(--color-bg-rgb));
+	}
+	.output {
+		margin-top: var(--space-6);
+		padding: var(--space-4);
+		background: rgb(var(--color-surface-rgb));
+		border-radius: var(--radius-md);
+	}
+	.output:has(#result:empty):has(#swatches:empty) {
+		display: none;
+	}
+	.output-actions {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		margin-top: var(--space-4);
+	}
+	.error {
+		color: #a00000;
+		font-weight: 700;
+	}
+	/* :global because these elements are injected via innerHTML at runtime —
+	   Astro's scoped-style attribute never gets attached to them. */
+	:global(.swatches) {
+		display: flex;
+		gap: var(--space-4);
+		margin: var(--space-4) 0;
+	}
+	:global(.swatch) {
+		flex: 1;
+		height: 4rem;
+		border: 1px solid rgb(var(--color-text-rgb));
+		border-radius: var(--radius-sm);
+	}
+	.hint {
+		color: rgb(var(--color-text-muted-rgb));
+		font-size: 0.9rem;
+	}
+	#result {
+		font-weight: 700;
+	}
+</style>
+
+<script>
+	const NAMES = {
+		black: '000000',
+		white: 'ffffff',
+		red: 'ff0000',
+		lime: '00ff00',
+		blue: '0000ff',
+		yellow: 'ffff00',
+		cyan: '00ffff',
+		magenta: 'ff00ff',
+		silver: 'c0c0c0',
+		gray: '808080',
+		maroon: '800000',
+		olive: '808000',
+		green: '008000',
+		purple: '800080',
+		teal: '008080',
+		navy: '000080',
+		orange: 'ffa500',
+		pink: 'ffc0cb',
+		brown: 'a52a2a',
+		gold: 'ffd700',
+		indigo: '4b0082',
+		violet: 'ee82ee',
+		turquoise: '40e0d0',
+		tan: 'd2b48c',
+		beige: 'f5f5dc',
+		ivory: 'fffff0',
+		khaki: 'f0e68c',
+		coral: 'ff7f50',
+		salmon: 'fa8072',
+		crimson: 'dc143c',
+		lavender: 'e6e6fa',
+		plum: 'dda0dd',
+		orchid: 'da70d6',
+		sky_blue: '87ceeb',
+		royal_blue: '4169e1',
+		dark_blue: '00008b',
+		dark_green: '006400',
+		dark_red: '8b0000',
+		light_gray: 'd3d3d3',
+		dark_gray: '404040',
+		light_blue: 'add8e6',
+		light_green: '90ee90',
+		forest_green: '228b22',
+		steel_blue: '4682b4',
+		chocolate: 'd2691e',
+		sienna: 'a0522d',
+		slate_gray: '708090',
+		aqua_marine: '7fffd4',
+		mint: '98ff98',
+		peach: 'ffdab9',
+		rose: 'ff007f',
+		burgundy: '800020',
+		mustard: 'ffdb58',
+		rust: 'b7410e',
+		charcoal: '36454f',
+	};
+	const hexToRgb = (h: string) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+	function normalize(v: string) {
+		v = v.trim().replace(/^#/, '').toLowerCase();
+		if (/^[0-9a-f]{3}$/.test(v))
+			v = v
+				.split('')
+				.map((c) => c + c)
+				.join('');
+		return /^[0-9a-f]{6}$/.test(v) ? v : null;
+	}
+	function lum(hex: string) {
+		const [r, g, b] = hexToRgb(hex).map((v) => {
+			v /= 255;
+			return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+		});
+		return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+	}
+	function ratio(a: string, b: string) {
+		const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+		return (l1 + 0.05) / (l2 + 0.05);
+	}
+	function nameOf(hex: string) {
+		const [r, g, b] = hexToRgb(hex);
+		let best: string | undefined,
+			bestD = Infinity;
+		for (const [n, h] of Object.entries(NAMES)) {
+			const [r2, g2, b2] = hexToRgb(h);
+			const rm = (r + r2) / 2;
+			const d = (2 + rm / 256) * (r - r2) ** 2 + 4 * (g - g2) ** 2 + (2 + (255 - rm) / 256) * (b - b2) ** 2;
+			if (d < bestD) {
+				bestD = d;
+				best = n;
+			}
+		}
+		return best!.replace(/_/g, ' ');
+	}
+
+	async function copyText(text: string) {
+		const status = document.getElementById('copyStatus')!;
+		try {
+			await navigator.clipboard.writeText(text);
+			status.textContent = 'Result copied to clipboard.';
+		} catch (e) {
+			const ta = document.createElement('textarea');
+			ta.value = text;
+			ta.style.position = 'fixed';
+			ta.style.opacity = '0';
+			document.body.appendChild(ta);
+			ta.select();
+			let ok = false;
+			try {
+				ok = document.execCommand('copy');
+			} catch (_) {}
+			document.body.removeChild(ta);
+			status.textContent = ok
+				? 'Result copied to clipboard.'
+				: 'Copy failed. Please select the text and copy it manually.';
+		}
+	}
+
+	function link(textId: string, pickId: string) {
+		const t = document.getElementById(textId) as HTMLInputElement;
+		const p = document.getElementById(pickId) as HTMLInputElement;
+		t.value = p.value.toUpperCase();
+		t.addEventListener('input', () => {
+			const n = normalize(t.value);
+			if (n) p.value = '#' + n;
+		});
+		p.addEventListener('input', () => {
+			t.value = p.value.toUpperCase();
+		});
+	}
+	link('c1', 'p1');
+	link('c2', 'p2');
+
+	// Eyedropper (Chromium-based browsers)
+	const eyeStatus = document.getElementById('eyeStatus')!;
+	document.querySelectorAll<HTMLButtonElement>('button.eye').forEach((btn) => {
+		if (!('EyeDropper' in window)) {
+			btn.disabled = true;
+			btn.title = 'Not supported in this browser';
+			eyeStatus.textContent =
+				'The screen eyedropper is not supported in this browser. Try Chrome or Edge, or use the color picker.';
+			return;
+		}
+		btn.addEventListener('click', async () => {
+			const t = document.getElementById(btn.dataset.text!) as HTMLInputElement;
+			const p = document.getElementById(btn.dataset.pick!) as HTMLInputElement;
+			try {
+				// @ts-expect-error EyeDropper is not yet in lib.dom.d.ts
+				const res = await new EyeDropper().open();
+				const hex = res.sRGBHex.toUpperCase();
+				t.value = hex;
+				p.value = hex.toLowerCase();
+				eyeStatus.textContent = `Sampled ${hex} for the ${btn.dataset.name} color.`;
+			} catch (e) {
+				eyeStatus.textContent = 'Eyedropper canceled.';
+			}
+		});
+	});
+
+	document.getElementById('form')!.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const a = normalize((document.getElementById('c1') as HTMLInputElement).value);
+		const b = normalize((document.getElementById('c2') as HTMLInputElement).value);
+		const err = document.getElementById('err')!;
+		const out = document.getElementById('result')!;
+		const sw = document.getElementById('swatches')!;
+		const verdictIds = [
+			'verdict-normal-aa',
+			'verdict-normal-aaa',
+			'verdict-large-aa',
+			'verdict-large-aaa',
+			'verdict-ui-aa',
+		];
+		if (!a || !b) {
+			err.textContent = 'Please enter valid 3- or 6-digit hex codes for both colors.';
+			out.textContent = '';
+			sw.innerHTML = '';
+			document.getElementById('copyStatus')!.textContent = '';
+			for (const id of verdictIds) {
+				const el = document.getElementById(id)!;
+				el.textContent = '–';
+				el.classList.remove('pass', 'fail');
+			}
+			return;
+		}
+		err.textContent = '';
+		const rNum = ratio(a, b);
+		const r = (Math.floor(rNum * 100) / 100).toFixed(2);
+		sw.innerHTML = `<div class="swatch" style="background:#${a}"></div><div class="swatch" style="background:#${b}"></div>`;
+
+		// Visual only — these table cells aren't in a live region, so updating
+		// them doesn't trigger a screen reader announcement on every check.
+		const setVerdict = (id: string, ok: boolean) => {
+			const el = document.getElementById(id)!;
+			el.textContent = ok ? 'Pass' : 'Fail';
+			el.classList.toggle('pass', ok);
+			el.classList.toggle('fail', !ok);
+		};
+		setVerdict('verdict-normal-aa', rNum >= 4.5);
+		setVerdict('verdict-normal-aaa', rNum >= 7);
+		setVerdict('verdict-large-aa', rNum >= 3);
+		setVerdict('verdict-large-aaa', rNum >= 4.5);
+		setVerdict('verdict-ui-aa', rNum >= 3);
+
+		const summary = `The sampled colors of ${nameOf(a)} (#${a.toUpperCase()}) and ${nameOf(b)} (#${b.toUpperCase()}) have a contrast ratio of ${r}:1.`;
+		out.textContent = summary;
+		copyText(summary);
+	});
+
+	document.getElementById('copy')!.addEventListener('click', () => {
+		const t = document.getElementById('result')!.textContent;
+		if (t) copyText(t);
+	});
+</script>
