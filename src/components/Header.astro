@@ -43,12 +43,19 @@ import HeaderLink from './HeaderLink.astro';
 	header {
 		margin: 0;
 		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+		background: rgb(var(--color-bg-rgb));
+		box-shadow: var(--box-shadow);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		min-height: var(--header-height);
 	}
 	h2 {
 		margin: 0;
-		font-size: 1em;
+		font-size: 1.1em;
+		font-family: var(--font-display);
 	}
 
 	h2 a,
@@ -56,23 +63,37 @@ import HeaderLink from './HeaderLink.astro';
 		text-decoration: none;
 	}
 	nav {
+		width: 100%;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 	}
 	nav a {
 		padding: 1em 0.5em;
-		color: var(--black);
+		color: rgb(var(--color-text-rgb));
 		border-bottom: 4px solid transparent;
 		text-decoration: none;
+		transition:
+			border-bottom-color 150ms ease,
+			color 150ms ease;
+	}
+	nav a:hover {
+		border-bottom-color: rgb(var(--color-text-muted-rgb));
 	}
 	nav a.active {
 		text-decoration: none;
-		border-bottom-color: var(--accent);
+		border-bottom-color: rgb(var(--color-accent-rgb));
 	}
 	.social-links,
 	.social-links a {
 		display: flex;
+	}
+	.social-links a {
+		color: rgb(var(--color-text-rgb));
+		transition: color 150ms ease;
+	}
+	.social-links a:hover {
+		color: rgb(var(--color-accent-rgb));
 	}
 	@media (max-width: 720px) {
 		.social-links {

@@ -5,30 +5,82 @@
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
+	/* Colors — "Quiet Luxury" direction, see /BRAND.md. Stored as comma-separated
+	   R,G,B triplets so both `rgb()` and alpha `rgba()` can be built at the point of use. */
+	--color-bg-rgb: 243, 238, 231; /* #F3EEE7 warm ivory (page background) */
+	--color-surface-rgb: 237, 228, 214; /* #EDE4D6 slightly deeper ivory (header/footer/cards) */
+	--color-text-rgb: 46, 42, 38; /* #2E2A26 espresso (primary text) */
 	/* TODO(a11y, for review): --gray on near-white backgrounds (.date, footer text/icons)
 	   measures ~4.7:1 — just over AA's 4.5:1 for normal text, worth confirming with a tool. */
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	--color-text-muted-rgb: 101, 94, 82; /* #655E52 warm gray (secondary text/dates) — 5.1–5.6:1 on bg/surface */
+	--color-accent-rgb: 110, 42, 42; /* #6E2A2A deep clay (links, CTA) — 9.0:1 on bg */
+	--color-accent-hover-rgb: 85, 31, 31; /* #551F1F darker clay (hover/active) */
+	--color-border-rgb: 220, 210, 194; /* #DCD2C2 hairline divider (decorative, non-text) */
+	--color-focus-rgb: 138, 90, 0; /* #8A5A00 warm gold focus ring — 5.1:1 on bg, 4.7:1 on surface */
+
+	/* Type scale — same proportions the starter already used, just named instead of
+	   repeated magic numbers. Fonts: Lora (display) + Nunito Sans (body), see BRAND.md. */
+	--font-size-h1: 3.052em;
+	--font-size-h2: 2.441em;
+	--font-size-h3: 1.953em;
+	--font-size-h4: 1.563em;
+	--font-size-h5: 1.25em;
+	--font-size-base: 20px;
+	--font-size-base-mobile: 18px;
+
+	/* Spacing scale (4px/8px-derived). Used by the tokens below and available for new UI. */
+	--space-1: 0.25rem; /* 4px */
+	--space-2: 0.5rem; /* 8px */
+	--space-3: 0.75rem; /* 12px */
+	--space-4: 1rem; /* 16px */
+	--space-5: 1.5rem; /* 24px */
+	--space-6: 2rem; /* 32px */
+	--space-7: 3rem; /* 48px */
+	--space-8: 4.5rem; /* 72px */
+
+	/* Radius scale — lifted from the exact values already in use (img/pre, code, hero images). */
+	--radius-sm: 2px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+
+	/* Focus style. :focus-visible rule below applies this to every interactive element. */
+	--focus-ring-width: 3px;
+	--focus-ring-offset: 3px;
+
+	/* Sticky header height — also used by `scroll-padding-top` below so a tabbed-to
+	   element never ends up hidden behind the sticky header. */
+	--header-height: var(--space-8);
+
 	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+		0 2px 6px rgba(var(--color-text-rgb), 10%), 0 8px 24px rgba(var(--color-text-rgb), 12%),
+		0 16px 32px rgba(var(--color-text-rgb), 12%);
 }
+
+/* Reserve space so an element scrolled-to-on-focus doesn't end up under the sticky header. */
+html {
+	scroll-padding-top: var(--header-height);
+}
+
+/* TODO(a11y, for review): no custom :focus-visible style anywhere in the site. The browser
+   default isn't removed, so focus is visible, but there's no deliberate indicator — decide
+   whether that's good enough. */
+/* Visible on every interactive element — not color alone: a solid ring, offset from the
+   element so it reads against the page background rather than the element's own fill. */
+:is(a, button, input, select, textarea):focus-visible {
+	outline: var(--focus-ring-width) solid rgb(var(--color-focus-rgb));
+	outline-offset: var(--focus-ring-offset);
+}
+
 body {
-	font-family: var(--font-atkinson);
+	font-family: var(--font-body);
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background: rgb(var(--color-bg-rgb));
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
+	color: rgb(var(--color-text-rgb));
+	font-size: var(--font-size-base);
 	line-height: 1.7;
 }
 main {
@@ -44,37 +96,35 @@ h4,
 h5,
 h6 {
 	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
+	font-family: var(--font-display);
+	color: rgb(var(--color-text-rgb));
 	line-height: 1.2;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: var(--font-size-h1);
 }
 h2 {
-	font-size: 2.441em;
+	font-size: var(--font-size-h2);
 }
 h3 {
-	font-size: 1.953em;
+	font-size: var(--font-size-h3);
 }
 h4 {
-	font-size: 1.563em;
+	font-size: var(--font-size-h4);
 }
 h5 {
-	font-size: 1.25em;
+	font-size: var(--font-size-h5);
 }
 strong,
 b {
 	font-weight: 700;
 }
 a {
-	color: var(--accent);
+	color: rgb(var(--color-accent-rgb));
 }
 a:hover {
-	color: var(--accent);
+	color: rgb(var(--color-accent-hover-rgb));
 }
-/* TODO(a11y, for review): no custom :focus-visible style anywhere in the site. The browser
-   default isn't removed, so focus is visible, but there's no deliberate indicator — decide
-   whether that's good enough. */
 p {
 	margin-bottom: 1em;
 }
@@ -94,33 +144,33 @@ table {
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: var(--radius-md);
 }
 code {
 	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	background-color: rgb(var(--color-surface-rgb));
+	border-radius: var(--radius-sm);
 }
 pre {
 	padding: 1.5em;
-	border-radius: 8px;
+	border-radius: var(--radius-md);
 }
 pre > code {
 	all: unset;
 }
 blockquote {
-	border-left: 4px solid var(--accent);
+	border-left: 4px solid rgb(var(--color-accent-rgb));
 	padding: 0 0 0 20px;
 	margin: 0;
 	font-size: 1.333em;
 }
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid rgb(var(--color-border-rgb));
 }
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: var(--font-size-base-mobile);
 	}
 	main {
 		padding: 1em;

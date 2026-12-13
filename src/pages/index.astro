@@ -19,11 +19,39 @@ import { SITE_DESCRIPTION } from '../consts';
 			<!-- TODO(a11y, for review): "GitHub"/"LinkedIn" link text is minimally descriptive
 			     out of context (e.g. a screen reader's links list). -->
 			<p class="links">
-				<a href="https://github.com/rcordray">GitHub</a> ·
-				<a href="https://www.linkedin.com/in/robertcordray/">LinkedIn</a> ·
+				<a href="https://github.com/rcordray">GitHub</a>
+				<span class="sep" aria-hidden="true">·</span>
+				<a href="https://www.linkedin.com/in/robertcordray/">LinkedIn</a>
+				<span class="sep" aria-hidden="true">·</span>
 				<a href="/blog">Read the blog</a>
 			</p>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.title {
+		margin: 0 0 var(--space-2);
+		font-family: var(--font-body);
+		font-weight: 700;
+		font-size: var(--font-size-h5);
+		color: rgb(var(--color-accent-rgb));
+	}
+	.tagline {
+		margin: 0 0 var(--space-6);
+		max-width: 32rem;
+		font-size: 1.1em;
+		color: rgb(var(--color-text-muted-rgb));
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0;
+	}
+	.links .sep {
+		color: rgb(var(--color-text-muted-rgb));
+	}
+</style>
