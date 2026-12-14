@@ -22,6 +22,7 @@ const posts = (await getCollection('blog')).sort(
 			}
 			h1 {
 				margin-bottom: var(--space-6);
+				text-align: center;
 			}
 			ul {
 				display: flex;
@@ -92,7 +93,7 @@ const posts = (await getCollection('blog')).sort(
 		<Header />
 		<main>
 			<section>
-				<h1>Blog</h1>
+				<h1>Musings</h1>
 				<ul>
 					{posts.map((post) => (
 						<li>
