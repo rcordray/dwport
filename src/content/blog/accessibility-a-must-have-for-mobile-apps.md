@@ -48,6 +48,4 @@ By integrating WCAG with mobile-specific best practices, considering platform-sp
 
 As accessibility standards continue to evolve, staying informed and proactive will be key to delivering mobile experiences that are both equitable and user-centered. Developers should regularly review updates from the Mobile Accessibility Task Force and other accessibility bodies to ensure their apps remain at the forefront of inclusivity.
 
-[Thank you, Allyant, for crediting me for my work and keeping it on your site for years.](https://allyant.com/blog/digital-accessibility-for-mobile-apps/)
-
-![A cat giving a skeptical side-eye look.](/blog/cat-side-eye.gif)
+"Digital Accessibility for Mobile Apps" — Allyant, October 2024. Originally published under my byline ([archived original](https://web.archive.org/web/20241109224231/https://allyant.com/digital-accessibility-for-mobile-apps/)); since reattributed to Allyant's Communications account ([current version](https://allyant.com/blog/digital-accessibility-for-mobile-apps/)).
