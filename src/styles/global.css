@@ -20,7 +20,7 @@
 
 	/* Type scale — same proportions the starter already used, just named instead of
 	   repeated magic numbers. Fonts: Lora (display) + Nunito Sans (body), see BRAND.md. */
-	--font-size-h1: 3.052em;
+	--font-size-h1: 2.25em;
 	--font-size-h2: 2.441em;
 	--font-size-h3: 1.953em;
 	--font-size-h4: 1.563em;
@@ -170,6 +170,12 @@ hr {
 	border-top: 1px solid rgb(var(--color-border-rgb));
 }
 @media (max-width: 720px) {
+	:root {
+		/* h1 is set relative to body text, but a narrow viewport makes even a
+		   short heading (e.g. "About Me") look outsized next to the content
+		   around it, so it needs a steeper cut than the body text gets. */
+		--font-size-h1: 1.75em;
+	}
 	body {
 		font-size: var(--font-size-base-mobile);
 	}

@@ -2,6 +2,16 @@
 import Layout from '../layouts/BlogPost.astro';
 ---
 
+<style>
+	/* Widen just this page's reading column to match the Musings/Tools list
+	   pages, since blog posts keep the narrower width for long-form reading.
+	   !important: BlogPost.astro's own scoped ".prose" rule outranks a plain
+	   :global() selector on specificity alone. */
+	:global(.prose) {
+		width: 960px !important;
+	}
+</style>
+
 <Layout
 	title="About Me"
 	description="What drives Robert Cordray's work in digital accessibility."

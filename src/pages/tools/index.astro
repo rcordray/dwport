@@ -21,9 +21,14 @@ const tools = [
 			main {
 				width: 960px;
 			}
-			h1 {
-				margin-bottom: var(--space-6);
+			.page-title {
+				margin-bottom: 1em;
+				padding: 1em 0;
 				text-align: center;
+				line-height: 1;
+			}
+			.page-title h1 {
+				margin: 0 0 0.5em 0;
 			}
 			ul {
 				display: flex;
@@ -78,7 +83,10 @@ const tools = [
 		<Header />
 		<main>
 			<section>
-				<h1>Tools</h1>
+				<div class="page-title">
+					<h1>Tools</h1>
+					<hr aria-hidden="true" />
+				</div>
 				<ul>
 					{tools.map((tool) => (
 						<li>
