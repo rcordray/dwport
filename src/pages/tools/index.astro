@@ -1,0 +1,96 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+
+const tools = [
+	{
+		title: 'Contrast Checker',
+		description: 'Check the WCAG contrast ratio between any two colors.',
+		href: '/contrast',
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Tools - ${SITE_TITLE}`} description="Small accessibility tools and utilities." />
+		<style>
+			main {
+				width: 960px;
+			}
+			h1 {
+				margin-bottom: var(--space-6);
+				text-align: center;
+			}
+			ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 2rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			ul li {
+				width: 100%;
+			}
+			ul li * {
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			ul li:first-child {
+				margin-bottom: 1rem;
+			}
+			ul li a {
+				display: block;
+			}
+			.title {
+				margin: 0;
+				color: rgb(var(--color-text-rgb));
+				line-height: 1;
+				font-size: var(--font-size-h5);
+			}
+			.description {
+				margin: 0;
+				color: rgb(var(--color-text-muted-rgb));
+			}
+			ul li a:hover h4,
+			ul li a:hover .description {
+				color: rgb(var(--color-accent-rgb));
+			}
+			@media (max-width: 720px) {
+				ul {
+					gap: 0.5em;
+				}
+				ul li {
+					width: 100%;
+					text-align: center;
+				}
+				ul li:first-child {
+					margin-bottom: 0;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section>
+				<h1>Tools</h1>
+				<ul>
+					{tools.map((tool) => (
+						<li>
+							<a href={tool.href}>
+								<h4 class="title">{tool.title}</h4>
+								<p class="description">{tool.description}</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

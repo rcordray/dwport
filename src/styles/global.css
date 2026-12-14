@@ -102,6 +102,7 @@ h6 {
 }
 h1 {
 	font-size: var(--font-size-h1);
+	color: rgb(var(--color-accent-rgb));
 }
 h2 {
 	font-size: var(--font-size-h2);

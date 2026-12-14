@@ -36,6 +36,17 @@ const { title, description, pubDate, updatedDate, heroImage, hideDate = false } 
 				padding: 1em;
 				color: rgb(var(--color-text-rgb));
 			}
+			/* The global h1-h6 scale is sized for page titles, not for section headings
+			   repeated throughout an article, so scale those down here. */
+			.prose :global(h2) {
+				font-size: 1.75em;
+			}
+			.prose :global(h3) {
+				font-size: 1.375em;
+			}
+			.prose :global(h4) {
+				font-size: 1.125em;
+			}
 			.title {
 				margin-bottom: 1em;
 				padding: 1em 0;
@@ -44,6 +55,7 @@ const { title, description, pubDate, updatedDate, heroImage, hideDate = false } 
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
+				font-size: 2.25em;
 			}
 			.date {
 				margin-bottom: 0.5em;
