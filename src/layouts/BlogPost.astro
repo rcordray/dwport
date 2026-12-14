@@ -8,7 +8,7 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & { hideDate?: boolean };
 
-const { title, description, pubDate, updatedDate, heroImage, hideDate = false } = Astro.props;
+const { title, description, subtitle, pubDate, updatedDate, heroImage, hideDate = false } = Astro.props;
 ---
 
 <html lang="en">
@@ -30,10 +30,9 @@ const { title, description, pubDate, updatedDate, heroImage, hideDate = false } 
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 720px;
+				width: 960px;
 				max-width: calc(100% - 2em);
 				margin: auto;
-				padding: 1em;
 				color: rgb(var(--color-text-rgb));
 			}
 			/* The global h1-h6 scale is sized for page titles, not for section headings
@@ -74,6 +73,11 @@ const { title, description, pubDate, updatedDate, heroImage, hideDate = false } 
 			.last-updated-on {
 				font-style: italic;
 			}
+			.subtitle {
+				margin: 0 0 1em 0;
+				font-size: 1.25em;
+				line-height: 1.3;
+			}
 		</style>
 	</head>
 
@@ -97,6 +101,7 @@ const { title, description, pubDate, updatedDate, heroImage, hideDate = false } 
 							</div>
 						)}
 						<h1>{title}</h1>
+						{subtitle && <p class="subtitle">{subtitle}</p>}
 						<hr aria-hidden="true" />
 					</div>
 					<slot />

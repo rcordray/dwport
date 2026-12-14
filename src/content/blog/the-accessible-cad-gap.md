@@ -1,5 +1,6 @@
 ---
-title: "The Accessible CAD Gap: What It Is, and How I'm Handling It for Now"
+title: "The Accessible CAD Gap"
+subtitle: "What It Is, and How I'm Handling It for Now"
 description: "The usual answer for accessible CAD files is to export the plan to a PDF that tells a screen reader user nothing. Here's how I'm handling that gap for now."
 pubDate: 'Dec 13 2026'
 ---
