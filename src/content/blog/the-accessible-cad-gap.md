@@ -90,13 +90,21 @@ This doesn't make the risk zero. Under the rule, it's on the agency to show the 
 
 ### Engineers ask: who asks for this?
 
-Engineers usually want to know who is actually asking for this information. One engineer put it to me this way: "Technical drawings are only for people with the expertise to understand them."
+Engineers usually want to know who is actually asking for this information. One engineer told me that accessibility shouldn't extend to people who don't have the skills to read a drawing. In their view, technical drawings are meant for a professional audience, and that shouldn't change.
 
-I understand where that comes from. These files are complicated, and engineers spent years learning to read them. But that view mixes up expertise and eyesight. Blind and low-vision engineers exist, and the research above shows blind and low-vision people working with 3D geometry when the tools allow it. A blind engineer with the same training still can't read a drawing their sighted coworker reads at a glance.
+As an accessibility professional, that was hard to hear. That view is the disconnect that people who have disabilities deal with. It's the attitude that keeps information behind the curtain. It's why accessibility professionals exist.
 
-It also assumes the only people who need this information are experts. Public infrastructure affects everyone. Residents near a project, people commenting on a design, elected officials, students, reporters, contractors, and new staff all have reasons to understand what's being built. Most of them aren't engineers. A plain-language companion document helps every one of them, whether they can see the drawing or not.
+Here's where I think it goes wrong.
 
-That's the point I keep coming back to. Everybody benefits from clear information. Holding it back because you believe only experts should have it is gatekeeping, and public agencies shouldn't be gatekeeping public information.
+First, that professional audience includes people with disabilities. Blind and low-vision engineers exist, and the research above shows blind and low-vision people working with 3D geometry when the tools allow it. A blind engineer with the same training as a sighted coworker still can't read a drawing that only exists as a picture.
+
+Second, plain language is already part of accessibility. WCAG has a Level AAA success criterion for reading level, 3.1.5. The [W3C's guidance on it](https://www.w3.org/WAI/WCAG21/Understanding/reading-level) points out that people with reading disabilities can include highly educated users with specialized knowledge of the subject. The same guidance accepts that complex text can be right for most of its intended audience. It asks for something easier to read alongside it.
+
+Third, nobody is asking engineers to change their drawings. The originals stay exactly as they are. The companion document sits next to them. That's the same idea as the W3C guidance: keep the complex content, and add something more people can use.
+
+Last, the people who need to understand a public project aren't only professionals. Public infrastructure affects everyone. Residents near a project, people commenting on a design, elected officials, students, reporters, contractors, and new staff all have reasons to understand what's being built. A plain-language companion document helps every one of them, whether they can see the drawing or not.
+
+Everybody benefits from clear information. Holding it back because you believe only professionals should have it is gatekeeping, and public agencies shouldn't be gatekeeping public information.
 
 As for who's asking, low demand can mean people stopped asking for something they've never been able to get. And the Title II rule sets a standard for content an agency makes available, whether or not anyone has complained.
 
@@ -153,6 +161,7 @@ Thank you for reading, and thank you to the researchers and blind makers whose w
 - [28 CFR Part 35, Subpart H, Web and Mobile Accessibility (Cornell LII)](https://www.law.cornell.edu/cfr/text/28/part-35/subpart-H)
 - [Conforming alternate versions under the DOJ rule (Illinois DoIT)](https://doit.illinois.gov/initiatives/accessibility/iitaa/iitaa-updates/conforming-alternate-versions.html)
 - [WCAG2ICT, W3C Group Note](https://www.w3.org/TR/wcag2ict)
+- [Understanding Success Criterion 3.1.5: Reading Level (W3C)](https://www.w3.org/WAI/WCAG21/Understanding/reading-level)
 - [Section 508 exceptions, including E202.6 (Section508.gov)](https://section508.gov/buy/determine-ict-exceptions)
 - [shapeCAD (Stanford Shape Lab)](https://shape.stanford.edu/research/shapeCAD)
 - [A11yShape: AI-Assisted 3-D Modeling for Blind and Low-Vision Programmers (arXiv)](https://arxiv.org/abs/2508.03852v2)
