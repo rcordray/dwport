@@ -1,7 +1,7 @@
 ---
 title: "The Accessible CAD Gap"
 subtitle: "What It Is, and How I'm Handling It for Now"
-description: "The usual answer for accessible CAD files is to export the plan to a PDF that shuts out people using assistive technology. Here's how I'm handling that gap for now."
+description: "Exporting CAD files to PDF doesn't make them accessible. It just shuts out assistive technology users. Here's how I'm handling that gap for now."
 pubDate: 'Dec 13 2026'
 ---
 
