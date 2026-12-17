@@ -18,4 +18,12 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const ruminations = defineCollection({
+	// Load Markdown files in the `src/content/ruminations/` directory.
+	loader: glob({ base: './src/content/ruminations', pattern: '**/*.md' }),
+	schema: z.object({
+		date: z.coerce.date(),
+	}),
+});
+
+export const collections = { blog, ruminations };

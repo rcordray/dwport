@@ -46,6 +46,7 @@ import HeaderLink from './HeaderLink.astro';
 		<div class="internal-links" id="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Musings</HeaderLink>
+			<HeaderLink href="/ruminations">Ruminations</HeaderLink>
 			<HeaderLink href="/tools">Tools</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
@@ -161,7 +162,10 @@ import HeaderLink from './HeaderLink.astro';
 	.social-links a:hover {
 		color: rgb(var(--color-accent-rgb));
 	}
-	@media (max-width: 720px) {
+	/* 900px rather than the site's usual 720px breakpoint: with 5 nav links, the
+	   inline nav wraps to two lines at 881px and below (measured), so the hamburger
+	   needs to take over earlier than the standard mobile breakpoint to avoid it. */
+	@media (max-width: 900px) {
 		.nav-toggle {
 			display: inline-flex;
 		}
