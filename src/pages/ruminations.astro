@@ -51,12 +51,12 @@ const ruminations = await Promise.all(
 				border-radius: var(--radius-md);
 				padding: var(--space-5);
 			}
-			.card time {
+			.card :global(time) {
+				position: relative;
+				top: 0.45em;
 				display: block;
-				margin-bottom: var(--space-3);
-				font-size: 0.75em;
-				letter-spacing: 0.05em;
-				text-transform: uppercase;
+				margin-bottom: 0;
+				padding-left: 2rem;
 				color: rgb(var(--color-text-muted-rgb));
 			}
 			/* Wraps the rendered rumination so the decorative quote mark below can be
