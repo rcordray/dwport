@@ -8,6 +8,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://robert-cordray.com',
 	integrations: [mdx(), sitemap()],
+	redirects: {
+		'/ruminations': '/pocket-lint',
+	},
 	fonts: [
 		{
 			provider: fontProviders.google(),

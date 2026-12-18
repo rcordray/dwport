@@ -21,7 +21,7 @@ const ruminations = await Promise.all(
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`Ruminations - ${SITE_TITLE}`}
+			title={`Pocket Lint - ${SITE_TITLE}`}
 			description="Short, occasional thoughts on accessibility."
 		/>
 		<style>
@@ -36,6 +36,11 @@ const ruminations = await Promise.all(
 			}
 			.page-title h1 {
 				margin: 0 0 0.5em 0;
+			}
+			.subtitle {
+				margin: 0 0 1em 0;
+				font-size: 1.25em;
+				line-height: 1.3;
 			}
 			ul {
 				display: grid;
@@ -93,7 +98,8 @@ const ruminations = await Promise.all(
 		<main>
 			<section>
 				<div class="page-title">
-					<h1>Ruminations</h1>
+					<h1>Pocket Lint</h1>
+					<p class="subtitle">Lint-sized thoughts.</p>
 					<hr aria-hidden="true" />
 				</div>
 				<ul role="list">
